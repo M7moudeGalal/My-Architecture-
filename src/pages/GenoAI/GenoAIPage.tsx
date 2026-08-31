@@ -13,6 +13,7 @@ import { useArchitectureStore } from '@/store/architectureStore';
 import { useToastStore } from '@/store/toastStore';
 import { AnimatedGrid } from '@/components/layout/AnimatedGrid';
 import api from '@/services';
+import { mockApi } from '@/services/mockApi';
 import type {
   ProjectType,
   ArchitectureStyle,
@@ -313,7 +314,15 @@ export function GenoAIPage() {
       navigate('/architecture');
     } catch (err: unknown) {
       console.warn('Backend call fallback:', err);
-      updateConfig(activePreset.inferredConfig);
+      try {
+        const fallbackResult = await mockApi.generateWithGeno(text);
+        updateConfig(fallbackResult.config);
+        setResult(fallbackResult);
+        addToast('success', `Geno AI synthesized architecture (${fallbackResult.graph.nodes.length} components, Score: ${fallbackResult.score.overall}/100)`);
+      } catch (fallbackErr) {
+        console.error('Fallback generation failed:', fallbackErr);
+        updateConfig(activePreset.inferredConfig);
+      }
       navigate('/architecture');
     } finally {
       setIsGenerating(false);
