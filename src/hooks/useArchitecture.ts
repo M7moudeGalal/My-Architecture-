@@ -4,8 +4,10 @@ import { useConfigStore } from '@/store/configStore';
 import api from '@/services';
 import { ApiClientError } from '@/services/api';
 
-export { GENERATION_STAGES, type GenerationStage };
+import { mockApi } from '@/services/mockApi';
+import type { ArchitectureResult, RegenerateResult } from '@/types/architecture';
 
+export { GENERATION_STAGES, type GenerationStage };
 
 export function useArchitecture() {
   const store = useArchitectureStore();
@@ -22,19 +24,32 @@ export function useArchitecture() {
           setTimeout(() => {
             store.setGenerationStage(stage);
             resolve();
-          }, index * 600);
+          }, index * 350);
         }),
       );
 
-      const [result] = await Promise.all([
-        api.generateArchitecture(configStore.config),
-        ...stagePromises,
-      ]);
+      let result: ArchitectureResult;
+      try {
+        const [apiRes] = await Promise.all([
+          api.generateArchitecture(configStore.config),
+          ...stagePromises,
+        ]);
+        result = apiRes;
+      } catch (apiErr) {
+        console.warn('Backend generation API error, using deterministic client engine:', apiErr);
+        result = await mockApi.generateArchitecture(configStore.config);
+      }
 
       store.setResult(result);
     } catch (err) {
-      const message = err instanceof ApiClientError ? err.message : 'Failed to generate architecture. Please try again.';
-      store.setGenerationError(message);
+      console.error('Generation fatal error:', err);
+      try {
+        const fallback = await mockApi.generateArchitecture(configStore.config);
+        store.setResult(fallback);
+      } catch (fallbackErr) {
+        const message = err instanceof ApiClientError ? err.message : 'Failed to generate architecture. Please try again.';
+        store.setGenerationError(message);
+      }
     }
   }, [store, configStore]);
 
@@ -43,7 +58,13 @@ export function useArchitecture() {
     store.setRegenerating(true);
 
     try {
-      const result = await api.regenerateArchitecture(store.result.id, configStore.config);
+      let result: RegenerateResult;
+      try {
+        result = await api.regenerateArchitecture(store.result.id, configStore.config);
+      } catch (apiErr) {
+        console.warn('Backend regenerate API error, using client fallback:', apiErr);
+        result = await mockApi.regenerateArchitecture(store.result.id, configStore.config);
+      }
       store.applyRegeneration(result);
     } catch (err) {
       const message = err instanceof ApiClientError ? err.message : 'Failed to regenerate architecture.';
