@@ -1,0 +1,38 @@
+[
+  {
+    "id": "s3",
+    "name": "Amazon S3",
+    "category": "storage",
+    "provider": "aws",
+    "complexity": 2,
+    "scalability": 10,
+    "cost": 3,
+    "supports": ["11_nines_durability", "versioning", "lifecycle_policies", "presigned_urls"],
+    "common_use_cases": ["media_uploads", "backups", "static_assets", "data_lake"],
+    "description": "Industry-standard object storage service offering high durability, availability, and security."
+  },
+  {
+    "id": "google_cloud_storage",
+    "name": "Google Cloud Storage (GCS)",
+    "category": "storage",
+    "provider": "gcp",
+    "complexity": 2,
+    "scalability": 10,
+    "cost": 3,
+    "supports": ["global_buckets", "object_versioning", "signed_urls"],
+    "common_use_cases": ["analytics_data", "video_blobs", "static_files"],
+    "description": "Unified object storage for developers and enterprises on Google Cloud."
+  },
+  {
+    "id": "azure_blob",
+    "name": "Azure Blob Storage",
+    "category": "storage",
+    "provider": "azure",
+    "complexity": 2,
+    "scalability": 10,
+    "cost": 3,
+    "supports": ["hot_cool_archive_tiers", "data_lake_gen2", "sas_tokens"],
+    "common_use_cases": ["enterprise_documents", "media_storage", "azure_vm_disks"],
+    "description": "Massively scalable and secure object storage for cloud-native workloads."
+  }
+]

@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Light theme */
+  --accent-50: 238 253 255;
+  --accent-100: 204 248 255;
+  --accent-200: 165 243 252;
+  --accent-300: 103 232 249;
+  --accent-400: 34 211 238;
+  --accent-500: 6 182 212;
+  --accent-600: 8 145 178;
+  --accent-700: 14 116 144;
+  --accent-800: 21 94 117;
+  --accent-900: 22 78 99;
+
+  --surface: 255 255 255;
+  --surface-elevated: 250 250 252;
+  --surface-overlay: 255 255 255;
+  --surface-inset: 244 244 248;
+
+  --border: 234 234 240;
+  --border-strong: 215 215 225;
+
+  --content-primary: 15 15 20;
+  --content-secondary: 75 75 85;
+  --content-muted: 140 140 155;
+  --content-inverse: 255 255 255;
+
+  --success: 16 185 129;
+  --warning: 245 158 11;
+  --error: 239 68 68;
+  --info: 59 130 246;
+}
+
+.dark {
+  /* Dark theme (default) */
+  --accent-50: 8 47 73;
+  --accent-100: 14 78 107;
+  --accent-200: 21 128 168;
+  --accent-300: 34 178 208;
+  --accent-400: 56 200 232;
+  --accent-500: 34 211 238;
+  --accent-600: 45 212 191;
+  --accent-700: 20 184 166;
+  --accent-800: 17 140 130;
+  --accent-900: 19 94 88;
+
+  --surface: 10 10 14;
+  --surface-elevated: 18 18 24;
+  --surface-overlay: 22 22 28;
+  --surface-inset: 14 14 18;
+
+  --border: 38 38 46;
+  --border-strong: 55 55 66;
+
+  --content-primary: 240 240 245;
+  --content-secondary: 170 170 182;
+  --content-muted: 110 110 125;
+  --content-inverse: 15 15 20;
+
+  --success: 52 211 153;
+  --warning: 251 191 36;
+  --error: 248 113 113;
+  --info: 96 165 250;
+}
+
+* {
+  border-color: rgb(var(--border));
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, sans-serif;
+  background-color: rgb(var(--surface));
+  color: rgb(var(--content-primary));
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+/* Dark mode form element theming & contrast */
+.dark input,
+.dark textarea,
+.dark select {
+  color-scheme: dark;
+}
+
+.dark select option {
+  background-color: rgb(var(--surface-elevated));
+  color: rgb(var(--content-primary));
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: rgb(var(--content-muted));
+  opacity: 0.8;
+}
+
+/* Theme transition overlay */
+.theme-transition-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 9999;
+  background: rgb(var(--surface));
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.theme-transitioning .theme-transition-overlay {
+  opacity: 0.15;
+}
+
+/* React Flow theming */
+.react-flow {
+  --bg-color: rgb(var(--surface));
+  --border-color: rgb(var(--border));
+}
+
+.react-flow__background {
+  background-color: rgb(var(--surface));
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.react-flow__minimap {
+  background-color: rgb(var(--surface-elevated)) !important;
+  border-radius: 8px;
+  border: 1px solid rgb(var(--border));
+}
+
+.react-flow__minimap-mask {
+  fill: rgb(var(--accent-500) / 0.1);
+}
+
+.react-flow__controls {
+  background-color: rgb(var(--surface-elevated));
+  border: 1px solid rgb(var(--border));
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+}
+
+.react-flow__controls-button {
+  background-color: transparent;
+  border-bottom: 1px solid rgb(var(--border));
+  color: rgb(var(--content-secondary));
+  fill: rgb(var(--content-secondary));
+  transition: all 0.15s ease;
+}
+
+.react-flow__controls-button:hover {
+  background-color: rgb(var(--surface-overlay));
+  color: rgb(var(--content-primary));
+  fill: rgb(var(--content-primary));
+}
+
+.react-flow__edge-path {
+  stroke-width: 1.5;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: rgb(var(--accent-500));
+  stroke-width: 2.5;
+}
+
+.react-flow__handle {
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--accent-500));
+  border: 2px solid rgb(var(--surface-elevated));
+  transition: transform 0.15s ease;
+}
+
+.react-flow__handle:hover {
+  transform: scale(1.3);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--border-strong));
+  border-radius: 4px;
+  transition: background 0.2s ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--content-muted));
+}
+
+/* Focus states */
+:focus-visible {
+  outline: 2px solid rgb(var(--accent-500));
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Utility classes */
+.glass {
+  background: rgb(var(--surface-elevated) / 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgb(var(--border) / 0.6);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, rgb(var(--content-primary)), rgb(var(--content-secondary)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.accent-gradient {
+  background: linear-gradient(135deg, rgb(var(--accent-400)), rgb(var(--accent-600)));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--border) / 0.4) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.4) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.animated-grid-bg {
+  background-image:
+    linear-gradient(rgb(var(--border) / 0.3) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--border) / 0.3) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: gridFlow 20s linear infinite;
+}
+
+@keyframes gridFlow {
+  from { background-position: 0 0; }
+  to { background-position: 32px 32px; }
+}
+
+.shimmer {
+  background: linear-gradient(
+    90deg,
+    rgb(var(--surface-inset)) 0%,
+    rgb(var(--surface-elevated)) 50%,
+    rgb(var(--surface-inset)) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s linear infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: -1000px 0; }
+  100% { background-position: 1000px 0; }
+}
+
+/* React Flow edge animations & Traffic Flow */
+.react-flow__edge.animated .react-flow__edge-path,
+.animate-dash {
+  stroke-dasharray: 6 8 !important;
+  animation: traffic-flow 0.85s linear infinite !important;
+}
+
+.animate-traffic-fast {
+  stroke-dasharray: 5 6 !important;
+  animation: traffic-flow 0.45s linear infinite !important;
+}
+
+.animate-traffic-reverse {
+  stroke-dasharray: 6 8 !important;
+  animation: traffic-flow-reverse 0.85s linear infinite !important;
+}
+
+@keyframes traffic-flow {
+  from {
+    stroke-dashoffset: 28;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes traffic-flow-reverse {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: 28;
+  }
+}
+
+@keyframes packet-pulse {
+  0%, 100% {
+    r: 3.5;
+    opacity: 0.85;
+    filter: drop-shadow(0 0 4px currentColor);
+  }
+  50% {
+    r: 4.5;
+    opacity: 1;
+    filter: drop-shadow(0 0 10px currentColor);
+  }
+}
+
+@keyframes dashdraw {
+  to { stroke-dashoffset: -20; }
+}
+
+/* Radial progress */
+.radial-progress {
+  transform: rotate(-90deg);
+}
+
+/* 3D perspective utility */
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+/* No scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

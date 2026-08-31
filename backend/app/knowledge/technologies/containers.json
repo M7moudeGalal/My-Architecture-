@@ -1,0 +1,30 @@
+[
+  {
+    "id": "docker",
+    "name": "Docker",
+    "category": "container",
+    "provider": "open_source",
+    "complexity": 3,
+    "scalability": 9,
+    "cost": 1,
+    "requires": [],
+    "supports": ["reproducible_images", "oci_standards", "multi_stage_builds", "compose"],
+    "incompatible_with": [],
+    "common_use_cases": ["microservice_packaging", "standardized_deployments"],
+    "description": "Standard software containerization platform for isolating application code and runtime dependencies."
+  },
+  {
+    "id": "podman",
+    "name": "Podman",
+    "category": "container",
+    "provider": "open_source",
+    "complexity": 4,
+    "scalability": 9,
+    "cost": 1,
+    "requires": [],
+    "supports": ["daemonless_containers", "rootless_execution", "kubernetes_pod_generation"],
+    "incompatible_with": [],
+    "common_use_cases": ["security_hardened_environments", "rootless_container_runtimes"],
+    "description": "Daemonless, rootless container engine for developing, managing, and running OCI containers."
+  }
+]

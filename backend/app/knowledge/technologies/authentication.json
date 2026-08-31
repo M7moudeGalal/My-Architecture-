@@ -1,0 +1,44 @@
+[
+  {
+    "id": "jwt",
+    "name": "JSON Web Tokens (JWT)",
+    "category": "auth",
+    "complexity": 3,
+    "security": 8,
+    "supports": ["stateless_tokens", "rsa_signing", "claims_propagation"],
+    "common_use_cases": ["microservice_auth", "stateless_session_verification"],
+    "description": "Cryptographically signed, stateless tokens allowing distributed services to verify identities independently."
+  },
+  {
+    "id": "oauth2",
+    "name": "OAuth 2.0 / OpenID Connect",
+    "category": "auth",
+    "complexity": 6,
+    "security": 10,
+    "supports": ["delegated_authorization", "sso", "pkce", "social_logins"],
+    "common_use_cases": ["enterprise_sso", "third_party_api_access", "mobile_apps"],
+    "description": "Industry-standard protocol for authorization and identity federation."
+  },
+  {
+    "id": "aws_cognito",
+    "name": "Amazon Cognito",
+    "category": "auth",
+    "provider": "aws",
+    "complexity": 5,
+    "security": 9,
+    "supports": ["managed_user_pools", "federation", "mfa", "hosted_ui"],
+    "common_use_cases": ["aws_native_apps", "mobile_identity"],
+    "description": "Managed customer identity and access management service built for AWS."
+  },
+  {
+    "id": "keycloak",
+    "name": "Keycloak",
+    "category": "auth",
+    "provider": "open_source",
+    "complexity": 7,
+    "security": 10,
+    "supports": ["self_hosted_idp", "saml", "oidc", "user_federation"],
+    "common_use_cases": ["on_prem_enterprise", "hybrid_cloud_idp"],
+    "description": "Open source Identity and Access Management solution aimed at modern applications."
+  }
+]

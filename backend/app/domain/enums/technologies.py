@@ -1,0 +1,112 @@
+from enum import Enum
+
+class DatabaseType(str, Enum):
+    NONE = "none"
+    POSTGRESQL = "postgresql"
+    MYSQL = "mysql"
+    SQL_SERVER = "sql_server"
+    MONGODB = "mongodb"
+    DYNAMODB = "dynamodb"
+    CASSANDRA = "cassandra"
+    CLICKHOUSE = "clickhouse"
+    PINECONE = "pinecone"
+    PGVECTOR = "pgvector"
+    MILVUS = "milvus"
+    QDRANT = "qdrant"
+    WEAVIATE = "weaviate"
+    COCKROACHDB = "cockroachdb"
+    SCYLLADB = "scylladb"
+    NEO4J = "neo4j"
+    TURSO = "turso"
+    SUPABASE = "supabase"
+    TIDB = "tidb"
+    SNOWFLAKE = "snowflake"
+    AUTO = "auto"
+
+class DatabaseStrategy(str, Enum):
+    AUTO = "auto"
+    SHARED = "shared"
+    DATABASE_PER_SERVICE = "database_per_service"
+    CQRS_READ_WRITE_SPLIT = "cqrs_read_write_split"
+
+class CloudProvider(str, Enum):
+    NONE = "none"
+    AWS = "aws"
+    AZURE = "azure"
+    GCP = "gcp"
+    CLOUDFLARE = "cloudflare"
+    HYBRID = "hybrid"
+    AUTO = "auto"
+
+class Containerization(str, Enum):
+    NONE = "none"
+    DOCKER = "docker"
+    PODMAN = "podman"
+    WASM = "wasm"
+    AUTO = "auto"
+
+class Orchestration(str, Enum):
+    NONE = "none"
+    DOCKER_COMPOSE = "docker_compose"
+    KUBERNETES = "kubernetes"
+    EKS = "eks"
+    AKS = "aks"
+    GKE = "gke"
+    ECS = "ecs"
+    CLOUD_RUN = "cloud_run"
+    CONTAINER_APPS = "container_apps"
+    CLOUDFLARE_WORKERS = "cloudflare_workers"
+    FLY_IO = "fly_io"
+    NOMAD = "nomad"
+    AUTO = "auto"
+
+class CommunicationType(str, Enum):
+    REST = "rest"
+    GRAPHQL = "graphql"
+    GRPC = "grpc"
+    EVENTS = "events"
+    AUTO = "auto"
+
+class CacheType(str, Enum):
+    NONE = "none"
+    REDIS = "redis"
+    MEMCACHED = "memcached"
+    DRAGONFLY = "dragonfly"
+    CLOUDFLARE_KV = "cloudflare_kv"
+    AUTO = "auto"
+
+class MessagingType(str, Enum):
+    NONE = "none"
+    KAFKA = "kafka"
+    RABBITMQ = "rabbitmq"
+    AWS_SQS = "aws_sqs"
+    AZURE_SERVICE_BUS = "azure_service_bus"
+    GOOGLE_PUBSUB = "google_pubsub"
+    NATS = "nats"
+    REDPANDA = "redpanda"
+    PULSAR = "pulsar"
+    KINESIS = "kinesis"
+    RABBITMQ_STREAMS = "rabbitmq_streams"
+    AUTO = "auto"
+
+class AuthType(str, Enum):
+    NONE = "none"
+    JWT = "jwt"
+    OAUTH2 = "oauth2"
+    OPENID_CONNECT = "openid_connect"
+    AUTH0 = "auth0"
+    AWS_COGNITO = "aws_cognito"
+    KEYCLOAK = "keycloak"
+    CLERK = "clerk"
+    SUPABASE_AUTH = "supabase_auth"
+    BETTER_AUTH = "better_auth"
+    AUTO = "auto"
+
+class StorageType(str, Enum):
+    NONE = "none"
+    LOCAL = "local"
+    S3 = "s3"
+    AZURE_BLOB = "azure_blob"
+    GOOGLE_CLOUD_STORAGE = "google_cloud_storage"
+    CLOUDFLARE_R2 = "cloudflare_r2"
+    AUTO = "auto"

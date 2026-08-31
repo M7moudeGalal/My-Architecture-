@@ -1,0 +1,171 @@
+[
+  {
+    "id": "microservices",
+    "name": "Microservices Architecture",
+    "description": "Decomposes the application into a collection of independently deployable, loosely coupled services organized around business domains.",
+    "complexity": 75,
+    "scalability": 95,
+    "maintainability": 75,
+    "cost": 70,
+    "pros": [
+      "Independent deployment and horizontal auto-scaling per service",
+      "Technological flexibility across domain bounded contexts",
+      "Fault isolation preventing single-service failure cascades"
+    ],
+    "cons": [
+      "Distributed networking overhead and latency",
+      "Complex cross-service distributed transaction management (Saga pattern)",
+      "High operational complexity requiring container orchestration and distributed tracing"
+    ],
+    "best_for": "Large organizations, high-traffic consumer platforms, multi-team engineering departments."
+  },
+  {
+    "id": "modular_monolith",
+    "name": "Modular Monolith",
+    "description": "Structures the application as a single deployable unit with strict internal module boundaries, explicit public interfaces, and domain encapsulation.",
+    "complexity": 35,
+    "scalability": 75,
+    "maintainability": 90,
+    "cost": 90,
+    "pros": [
+      "Ultra-low operational complexity with single-artifact deployments",
+      "In-process method calls with zero network serialization overhead",
+      "Single ACID database transaction support across internal modules",
+      "Extremely cost-effective hosting and effortless local development"
+    ],
+    "cons": [
+      "Scaling requires replicating the entire application binary",
+      "Deployment of any module requires rebuilding and restarting the whole monolith"
+    ],
+    "best_for": "Startups, MVPs, SMB SaaS, small to medium engineering teams prioritizing developer velocity."
+  },
+  {
+    "id": "event_driven",
+    "name": "Event-Driven Architecture with Event Sourcing",
+    "description": "Decouples producers and consumers via immutable event streams (Kafka/Redpanda), capturing state transitions as an append-only log.",
+    "complexity": 80,
+    "scalability": 98,
+    "maintainability": 80,
+    "cost": 75,
+    "pros": [
+      "Complete temporal audit history and event replay capability",
+      "Asynchronous non-blocking workflows with high write throughput",
+      "Loose coupling between event producers and downstream consumers"
+    ],
+    "cons": [
+      "Eventual consistency model requires asynchronous UI handling",
+      "Event schema evolution and versioning management overhead"
+    ],
+    "best_for": "FinTech ledgers, trading platforms, logistics tracking, multi-step order processing."
+  },
+  {
+    "id": "rag_ai_pipeline",
+    "name": "AI Agent & RAG Vector Pipeline",
+    "description": "Combines dense vector embeddings, vector databases (Pinecone/pgvector), embedding ingestion workers, and LLM reasoning orchestration.",
+    "complexity": 60,
+    "scalability": 94,
+    "maintainability": 85,
+    "cost": 70,
+    "pros": [
+      "Real-time semantic retrieval over private enterprise documents without model retraining",
+      "Sub-100ms vector similarity lookups with payload filtering",
+      "Decoupled asynchronous document chunking and embedding pipelines"
+    ],
+    "cons": [
+      "LLM inference latency and token pricing at high concurrency",
+      "Requires chunking strategy optimization and hybrid search tuning"
+    ],
+    "best_for": "Enterprise GenAI copilots, intelligent search engines, automated customer support agents."
+  },
+  {
+    "id": "cqrs",
+    "name": "CQRS (Command Query Responsibility Segregation)",
+    "description": "Separates read and write operations into distinct data models and pipelines, optimizing transactional writes and high-performance read materialized views.",
+    "complexity": 75,
+    "scalability": 96,
+    "maintainability": 80,
+    "cost": 75,
+    "pros": [
+      "Independent optimization of write throughput (Postgres/Cassandra) and read views (Redis/Elasticsearch)",
+      "Eliminates complex SQL joins on write tables for high-frequency queries",
+      "Seamless pairing with Event Sourcing"
+    ],
+    "cons": [
+      "Code duplication across command and query models",
+      "Lag between command write and projection view synchronization"
+    ],
+    "best_for": "Complex business domains with vastly differing read vs write workloads (e.g. Booking systems, Social feeds)."
+  },
+  {
+    "id": "clean_architecture",
+    "name": "Clean & Hexagonal Architecture (Ports and Adapters)",
+    "description": "Isolates core business domain logic from external frameworks, databases, and network transports using strict inversion of control.",
+    "complexity": 45,
+    "scalability": 80,
+    "maintainability": 95,
+    "cost": 85,
+    "pros": [
+      "Domain entities are 100% testable without database or cloud dependencies",
+      "Swappable infrastructure adapters (e.g. Postgres to MongoDB without changing business rules)",
+      "Crystal-clear separation of concerns"
+    ],
+    "cons": [
+      "Higher number of interfaces, DTOs, and mapper boilerplate code"
+    ],
+    "best_for": "Enterprise core systems with long-term lifecycles and strict compliance audits."
+  },
+  {
+    "id": "serverless",
+    "name": "Serverless Functions as a Service (FaaS)",
+    "description": "Executes event-triggered stateless functions on managed infrastructure that automatically scales from zero to tens of thousands of instances.",
+    "complexity": 50,
+    "scalability": 95,
+    "maintainability": 75,
+    "cost": 88,
+    "pros": [
+      "Zero infrastructure maintenance and automatic scale-to-zero cost savings",
+      "Built-in multi-AZ high availability and fault tolerance"
+    ],
+    "cons": [
+      "Cold start execution latencies on infrequently invoked routes",
+      "Database connection pooling limits require proxy layers (RDS Proxy)"
+    ],
+    "best_for": "Unpredictable traffic spikes, webhooks, asynchronous image/media processing."
+  },
+  {
+    "id": "edge_computing",
+    "name": "Edge-Native Jamstack & Cloudflare Workers",
+    "description": "Runs computation, caching, and distributed key-value storage at CDN points of presence located within 50ms of all global end-users.",
+    "complexity": 40,
+    "scalability": 99,
+    "maintainability": 85,
+    "cost": 85,
+    "pros": [
+      "Global sub-30ms response times directly from nearest edge PoP",
+      "Zero central origin server bottlenecks for read requests"
+    ],
+    "cons": [
+      "Edge runtime constraints (V8 isolate limits, limited native C bindings)"
+    ],
+    "best_for": "Global Jamstack websites, dynamic personalization, e-commerce storefronts."
+  },
+  {
+    "id": "service_mesh",
+    "name": "Service Mesh with Envoy & Istio",
+    "description": "Deploys sidecar proxies alongside microservices to handle mutual TLS encryption, traffic routing, canary rollouts, and distributed tracing.",
+    "complexity": 85,
+    "scalability": 95,
+    "maintainability": 70,
+    "cost": 65,
+    "pros": [
+      "Zero-trust mTLS encryption between all internal pods with automatic certificate rotation",
+      "Advanced traffic shaping (canary releases, circuit breaking, fault injection)",
+      "Unified distributed telemetry and metrics without modifying application code"
+    ],
+    "cons": [
+      "Memory overhead for thousands of Envoy sidecars",
+      "Steep operational learning curve for Istio control plane management"
+    ],
+    "best_for": "Regulated banking, healthcare, and enterprise Kubernetes clusters with zero-trust security requirements."
+  }
+]

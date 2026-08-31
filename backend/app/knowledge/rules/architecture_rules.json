@@ -1,0 +1,136 @@
+[
+  {
+    "id": "RULE_AUTO_STYLE_SELECTION",
+    "description": "Deterministic rules for resolving architecture: 'auto'",
+    "rules": [
+      {
+        "conditions": {
+          "project_type": ["ai_agent"]
+        },
+        "resolved_style": "rag_ai_pipeline",
+        "reasoning": "AI Agent workloads require specialized dense vector retrieval, asynchronous document chunking, and LLM streaming router topology."
+      },
+      {
+        "conditions": {
+          "project_type": ["crypto_exchange", "analytics_pipeline", "collaborative_tool"]
+        },
+        "resolved_style": "event_driven",
+        "reasoning": "Ultra-low latency order matching, real-time telemetry pipelines, and CRDT synchronization require decoupled Event-Driven Architecture."
+      },
+      {
+        "conditions": {
+          "project_type": ["gaming", "food_delivery"]
+        },
+        "resolved_style": "microservices",
+        "reasoning": "Independent scaling of game server clusters/dispatch engines and persistent player/order services requires Microservices."
+      },
+      {
+        "conditions": {
+          "scale": ["<1K", "1K-10K"],
+          "priorities_include": ["simplicity", "cost"]
+        },
+        "resolved_style": "modular_monolith",
+        "reasoning": "Low scale with simplicity/cost priority achieves highest developer velocity with a Modular Monolith."
+      },
+      {
+        "conditions": {
+          "scale": ["100K-1M", "1M+"],
+          "traffic": ["high", "very_high", "unpredictable"],
+          "priorities_include": ["scalability"]
+        },
+        "resolved_style": "microservices",
+        "reasoning": "High scale and heavy concurrency peaks require independently scalable microservices."
+      },
+      {
+        "conditions": {
+          "traffic": ["unpredictable"],
+          "priorities_include": ["cost"]
+        },
+        "resolved_style": "serverless",
+        "reasoning": "Unpredictable traffic spikes with cost sensitivity benefit most from serverless instant scaling and zero idle spend."
+      },
+      {
+        "conditions": {
+          "project_type": ["fintech", "streaming", "iot"]
+        },
+        "resolved_style": "event_driven",
+        "reasoning": "Continuous telemetry, transaction streaming, and auditing workloads benefit from decoupled Event-Driven Architecture."
+      }
+    ]
+  },
+  {
+    "id": "RULE_AUTO_DATABASE_SELECTION",
+    "description": "Deterministic rules for resolving database: 'auto'",
+    "rules": [
+      {
+        "conditions": {
+          "project_type": ["ai_agent"]
+        },
+        "resolved_database": "pinecone",
+        "reasoning": "Vector database with HNSW indexing provides sub-50ms k-NN similarity lookups for RAG embeddings."
+      },
+      {
+        "conditions": {
+          "project_type": ["analytics_pipeline"]
+        },
+        "resolved_database": "clickhouse",
+        "reasoning": "Columnar OLAP storage engine executes analytical windowed aggregations over hundreds of millions of events per second."
+      },
+      {
+        "conditions": {
+          "project_type": ["collaborative_tool"]
+        },
+        "resolved_database": "supabase",
+        "reasoning": "PostgreSQL with realtime replication and row-level security empowers real-time state synchronization."
+      },
+      {
+        "conditions": {
+          "project_type": ["fintech", "healthcare", "ecommerce", "saas", "education", "crypto_exchange"]
+        },
+        "resolved_database": "postgresql",
+        "reasoning": "ACID compliance, schema integrity, and relational constraints are essential for transactional domains."
+      },
+      {
+        "conditions": {
+          "project_type": ["food_delivery", "social"]
+        },
+        "resolved_database": "mongodb",
+        "reasoning": "Geospatial 2dsphere indexing and flexible document schemas align with real-time driver tracking and dynamic social feeds."
+      },
+      {
+        "conditions": {
+          "project_type": ["streaming", "iot", "gaming"]
+        },
+        "resolved_database": "cassandra",
+        "reasoning": "Massive write volume, time-series telemetry, and multi-region player state history require distributed wide-column partitioning."
+      }
+    ]
+  },
+  {
+    "id": "RULE_AUTO_CACHE_SELECTION",
+    "description": "Deterministic rules for resolving cache: 'auto'",
+    "rules": [
+      {
+        "conditions": {
+          "project_type": ["crypto_exchange"]
+        },
+        "resolved_cache": "dragonfly",
+        "reasoning": "Multi-threaded high-throughput in-memory engine achieves sub-millisecond lookups for high-frequency trading."
+      },
+      {
+        "conditions": {
+          "scale": ["10K-100K", "100K-1M", "1M+"]
+        },
+        "resolved_cache": "redis",
+        "reasoning": "Multi-gigabyte memory caching with sub-millisecond lookups significantly reduces primary database pressure."
+      },
+      {
+        "conditions": {
+          "scale": ["<1K", "1K-10K"]
+        },
+        "resolved_cache": "none",
+        "reasoning": "Low scale workloads do not require standalone distributed caches initially."
+      }
+    ]
+  }
+]

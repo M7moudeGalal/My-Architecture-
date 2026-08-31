@@ -1,0 +1,18 @@
+{
+  "levels": {
+    "OPTIMAL": "Optimal",
+    "STRONG": "Strong",
+    "MODERATE": "Moderate",
+    "LOW": "Low",
+    "CONCERNING": "Concerning",
+    "INSUFFICIENT": "Insufficient Information"
+  },
+  "categories": [
+    "scalability",
+    "performance",
+    "security",
+    "maintainability",
+    "cost",
+    "complexity"
+  ]
+}

@@ -1,0 +1,29 @@
+[
+  {
+    "id": "DEP-K8S-POD-001",
+    "title": "Kubernetes Cluster Pod Containment",
+    "category": "DEPLOYMENT",
+    "severity": "INFO",
+    "decision": "ALLOW",
+    "reason": "Kubernetes cluster container contains valid pod compute nodes.",
+    "recommendation": "Pods are logically orchestrated within cluster boundaries."
+  },
+  {
+    "id": "DEP-EKS-BAREMETAL-MISMATCH",
+    "title": "Container Orchestration Runtime Mismatch",
+    "category": "DEPLOYMENT",
+    "severity": "WARNING",
+    "decision": "ALLOW_WITH_WARNING",
+    "reason": "Container orchestrator (EKS/GKE/AKS) is configured, but application nodes are specified with bare-metal or standalone VM deployment.",
+    "recommendation": "Package compute services into container images (Docker/OCI) to run natively in Kubernetes pods."
+  },
+  {
+    "id": "DEP-DIRECT-POD-EXPOSURE",
+    "title": "Direct Internet Traffic to Kubernetes Pod",
+    "category": "DEPLOYMENT",
+    "severity": "HIGH_RISK",
+    "decision": "ALLOW_WITH_WARNING",
+    "reason": "Kubernetes pods should not receive public internet ingress directly without an Ingress Controller or Load Balancer (ALB / Ingress-Nginx).",
+    "recommendation": "Route external traffic through an Ingress Controller or API Gateway."
+  }
+]

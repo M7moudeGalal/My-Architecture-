@@ -1,0 +1,40 @@
+[
+  {
+    "id": "redis",
+    "name": "Redis",
+    "category": "cache",
+    "provider": "open_source",
+    "cloud_mappings": {
+      "aws": "Amazon ElastiCache for Redis / MemoryDB",
+      "gcp": "Google Cloud Memorystore for Redis",
+      "azure": "Azure Cache for Redis"
+    },
+    "complexity": 4,
+    "scalability": 9,
+    "cost": 5,
+    "requires": [],
+    "supports": ["in_memory_kv", "pub_sub", "rate_limiting", "session_storage", "geospatial_indexing"],
+    "incompatible_with": [],
+    "common_use_cases": ["read_heavy_caching", "rate_limiting", "leaderboards", "session_cache"],
+    "description": "Ultra-fast in-memory data store with rich data structures and sub-millisecond response latency."
+  },
+  {
+    "id": "memcached",
+    "name": "Memcached",
+    "category": "cache",
+    "provider": "open_source",
+    "cloud_mappings": {
+      "aws": "Amazon ElastiCache for Memcached",
+      "gcp": "Google Cloud Memorystore for Memcached",
+      "azure": "Azure Cache for Redis"
+    },
+    "complexity": 3,
+    "scalability": 8,
+    "cost": 4,
+    "requires": [],
+    "supports": ["multi_threaded_memory_kv", "simple_caching"],
+    "incompatible_with": [],
+    "common_use_cases": ["static_fragment_caching", "object_caching"],
+    "description": "Simple, high-performance distributed memory object caching system for offloading database reads."
+  }
+]

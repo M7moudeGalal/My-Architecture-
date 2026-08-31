@@ -1,0 +1,44 @@
+{
+  "base_weights": {
+    "scalability": 0.20,
+    "performance": 0.20,
+    "security": 0.20,
+    "maintainability": 0.15,
+    "cost": 0.15,
+    "complexity": 0.10
+  },
+  "style_matrix": {
+    "monolith": { "scalability": 60, "performance": 78, "security": 80, "maintainability": 65, "cost": 92, "complexity": 90 },
+    "modular_monolith": { "scalability": 74, "performance": 85, "security": 84, "maintainability": 91, "cost": 90, "complexity": 88 },
+    "clean_architecture": { "scalability": 82, "performance": 86, "security": 88, "maintainability": 96, "cost": 86, "complexity": 84 },
+    "microservices": { "scalability": 95, "performance": 88, "security": 88, "maintainability": 78, "cost": 65, "complexity": 62 },
+    "service_mesh": { "scalability": 96, "performance": 86, "security": 98, "maintainability": 74, "cost": 62, "complexity": 55 },
+    "serverless": { "scalability": 94, "performance": 80, "security": 86, "maintainability": 84, "cost": 85, "complexity": 75 },
+    "event_driven": { "scalability": 98, "performance": 93, "security": 85, "maintainability": 79, "cost": 70, "complexity": 64 },
+    "rag_ai_pipeline": { "scalability": 94, "performance": 88, "security": 88, "maintainability": 86, "cost": 72, "complexity": 70 },
+    "cqrs": { "scalability": 96, "performance": 92, "security": 86, "maintainability": 82, "cost": 74, "complexity": 65 },
+    "edge_computing": { "scalability": 99, "performance": 96, "security": 88, "maintainability": 85, "cost": 86, "complexity": 82 },
+    "multi_region": { "scalability": 98, "performance": 95, "security": 92, "maintainability": 72, "cost": 55, "complexity": 52 },
+    "federated_graphql": { "scalability": 92, "performance": 85, "security": 86, "maintainability": 88, "cost": 75, "complexity": 68 }
+  },
+  "component_bonuses": {
+    "redis": { "performance": 12, "scalability": 8 },
+    "dragonfly": { "performance": 15, "scalability": 10 },
+    "kafka": { "scalability": 12, "performance": 8, "complexity": -8 },
+    "redpanda": { "scalability": 14, "performance": 12, "cost": 6 },
+    "nats": { "performance": 12, "complexity": 6 },
+    "eks": { "scalability": 10, "complexity": -10, "cost": -8 },
+    "ecs": { "scalability": 6, "complexity": -2, "cost": 4 },
+    "cloudflare_workers": { "performance": 15, "scalability": 12, "cost": 10 },
+    "pinecone": { "performance": 10, "scalability": 10 },
+    "clickhouse": { "performance": 15, "scalability": 15 },
+    "dynamodb": { "scalability": 10, "performance": 8 }
+  },
+  "priority_amplifiers": {
+    "scalability": { "scalability": 1.4, "cost": 0.8 },
+    "performance": { "performance": 1.4, "complexity": 0.8 },
+    "cost": { "cost": 1.5, "scalability": 0.8 },
+    "simplicity": { "complexity": 1.5, "scalability": 0.8 },
+    "security": { "security": 1.5 }
+  }
+}

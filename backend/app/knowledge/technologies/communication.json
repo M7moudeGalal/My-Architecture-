@@ -1,0 +1,42 @@
+[
+  {
+    "id": "rest",
+    "name": "RESTful HTTP/HTTPS",
+    "category": "communication",
+    "complexity": 3,
+    "performance": 7,
+    "supports": ["json", "openapi", "caching", "ubiquitous_tooling"],
+    "common_use_cases": ["public_apis", "web_client_communication", "crud_services"],
+    "description": "Standard stateless HTTP architectural style with rich ecosystem and caching support."
+  },
+  {
+    "id": "graphql",
+    "name": "Apollo GraphQL",
+    "category": "communication",
+    "complexity": 6,
+    "performance": 8,
+    "supports": ["declarative_data_fetching", "schema_stitching", "typed_queries", "subscriptions"],
+    "common_use_cases": ["mobile_and_web_aggregators", "bff_gateways", "multi_client_backends"],
+    "description": "Flexible query language for APIs that allows clients to request exactly the data they need."
+  },
+  {
+    "id": "grpc",
+    "name": "gRPC (HTTP/2 + Protobuf)",
+    "category": "communication",
+    "complexity": 7,
+    "performance": 10,
+    "supports": ["binary_serialization", "multiplexing", "bi_directional_streaming", "low_latency"],
+    "common_use_cases": ["internal_microservice_to_microservice", "high_throughput_low_latency_rpc"],
+    "description": "Ultra-fast, high-performance RPC framework using binary Protocol Buffers over HTTP/2."
+  },
+  {
+    "id": "events",
+    "name": "Asynchronous Event Streams",
+    "category": "communication",
+    "complexity": 8,
+    "performance": 9,
+    "supports": ["event_driven_decoupling", "eventual_consistency", "cqrs", "pub_sub"],
+    "common_use_cases": ["decoupled_microservices", "audit_logging", "long_running_asynchronous_workflows"],
+    "description": "Asynchronous event-driven communication pattern enabling total decoupling between services."
+  }
+]

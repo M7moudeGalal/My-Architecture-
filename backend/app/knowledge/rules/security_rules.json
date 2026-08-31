@@ -1,0 +1,34 @@
+[
+  {
+    "id": "SEC_DIRECT_DB_EXPOSURE",
+    "title": "Direct Database Public Ingress Vulnerability",
+    "severity": "CRITICAL",
+    "check": "db_has_public_ingress",
+    "message": "Database instances must reside in private subnets and only be reachable from application gateways or authorized microservices.",
+    "recommendation": "Enforce VPC private subnets, security group ingress restrictions, and disable public IP assignment on database nodes."
+  },
+  {
+    "id": "SEC_UNAUTHENTICATED_GATEWAY",
+    "title": "API Gateway Missing Authentication Strategy",
+    "severity": "ERROR",
+    "check": "auth_type_none",
+    "message": "Public-facing API Gateway is configured with AuthType: none.",
+    "recommendation": "Bind JWT verification, OAuth2/OIDC, or AWS Cognito authorizers at the Gateway layer."
+  },
+  {
+    "id": "SEC_HEALTHCARE_HIPAA_ISOLATION",
+    "title": "Healthcare PHI Isolation and Encryption Compliance",
+    "severity": "WARNING",
+    "check": "healthcare_without_strict_encryption",
+    "message": "Healthcare architectures handling protected health information (PHI) require KMS customer-managed encryption at rest and in transit.",
+    "recommendation": "Enable TLS 1.3 for all inter-service mesh communication and AWS KMS / Cloud KMS envelope encryption on all database and storage buckets."
+  },
+  {
+    "id": "SEC_MULTI_TENANT_LEAKAGE",
+    "title": "Multi-Tenant Data Isolation Risk",
+    "severity": "WARNING",
+    "check": "saas_shared_db_no_rls",
+    "message": "Multi-tenant SaaS on shared database without Row Level Security (RLS) or tenant schema partitions risks cross-tenant data leakage.",
+    "recommendation": "Implement PostgreSQL Row Level Security policies or migrate high-tier tenants to isolated database instances."
+  }
+]

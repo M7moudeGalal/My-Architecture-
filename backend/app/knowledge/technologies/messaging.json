@@ -1,0 +1,90 @@
+[
+  {
+    "id": "kafka",
+    "name": "Apache Kafka / Amazon MSK",
+    "category": "messaging",
+    "type": "event_streaming",
+    "description": "High-throughput distributed commit log platform for real-time event streaming and event-driven architectures.",
+    "complexity": 75,
+    "scalability": 98,
+    "cost": 75,
+    "best_for": "Event sourcing, high-frequency stream processing, audit logging, microservice decoupling."
+  },
+  {
+    "id": "redpanda",
+    "name": "Redpanda Streaming",
+    "category": "messaging",
+    "type": "event_streaming",
+    "description": "C++ Kafka-compatible streaming engine with zero JVM dependencies, sub-millisecond tail latency, and 10x hardware efficiency.",
+    "complexity": 50,
+    "scalability": 98,
+    "cost": 60,
+    "best_for": "Kafka workloads wanting lower infrastructure cost, zero JVM tuning, and ultra-fast latencies."
+  },
+  {
+    "id": "nats",
+    "name": "NATS JetStream",
+    "category": "messaging",
+    "type": "pub_sub_kv",
+    "description": "Ultra-lightweight, blazing fast cloud-native messaging system supporting pub/sub, request-reply, and distributed KV persistence.",
+    "complexity": 40,
+    "scalability": 96,
+    "cost": 45,
+    "best_for": "Microservice RPC, edge-to-cloud connectivity, collaborative real-time apps."
+  },
+  {
+    "id": "pulsar",
+    "name": "Apache Pulsar",
+    "category": "messaging",
+    "type": "multi_tenant_streaming",
+    "description": "Cloud-native distributed messaging and streaming platform with separated compute and BookKeeper storage layers.",
+    "complexity": 80,
+    "scalability": 99,
+    "cost": 80,
+    "best_for": "Multi-tenant streaming, geo-replication across multiple clouds and regions."
+  },
+  {
+    "id": "rabbitmq",
+    "name": "RabbitMQ",
+    "category": "messaging",
+    "type": "message_broker",
+    "description": "Mature, feature-rich AMQP message broker supporting flexible routing, topic exchanges, and dead-letter queues.",
+    "complexity": 50,
+    "scalability": 80,
+    "cost": 55,
+    "best_for": "Asynchronous task distribution, background job processing, complex routing rules."
+  },
+  {
+    "id": "aws_sqs",
+    "name": "Amazon SQS & SNS",
+    "category": "messaging",
+    "type": "serverless_queue",
+    "description": "Fully managed serverless message queuing and fan-out notification service with zero operational maintenance.",
+    "complexity": 25,
+    "scalability": 95,
+    "cost": 65,
+    "best_for": "AWS serverless microservices, decoupled async workers, dead-letter retry queues."
+  },
+  {
+    "id": "google_pubsub",
+    "name": "Google Cloud Pub/Sub",
+    "category": "messaging",
+    "type": "serverless_pubsub",
+    "description": "Global serverless messaging service that automatically scales to handle millions of events per second on GCP.",
+    "complexity": 30,
+    "scalability": 97,
+    "cost": 65,
+    "best_for": "GCP analytics pipelines, Cloud Functions event triggers, real-time data ingestion."
+  },
+  {
+    "id": "azure_service_bus",
+    "name": "Azure Service Bus",
+    "category": "messaging",
+    "type": "enterprise_messaging",
+    "description": "Fully managed enterprise message broker with message queues and publish-subscribe topics with transaction support.",
+    "complexity": 45,
+    "scalability": 90,
+    "cost": 70,
+    "best_for": "Azure enterprise microservices, financial order sequencing, duplicate message detection."
+  }
+]

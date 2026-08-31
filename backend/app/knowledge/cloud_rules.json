@@ -1,0 +1,20 @@
+[
+  {
+    "id": "CLOUD-CROSS-DEPENDENCY-001",
+    "title": "Cross-Cloud Managed Dependency",
+    "category": "CLOUD",
+    "severity": "WARNING",
+    "decision": "ALLOW_WITH_WARNING",
+    "reason": "Connecting compute workloads in one cloud provider (e.g. AWS EKS) directly to managed proprietary storage/databases in another cloud (e.g. Azure Blob or GCP BigQuery) introduces cross-cloud latency, egress bandwidth costs, and multi-vendor operational complexity.",
+    "recommendation": "If multi-cloud is not strictly required, use the native managed equivalent (e.g. AWS S3 instead of Azure Blob). If intentional, configure dedicated interconnects."
+  },
+  {
+    "id": "CLOUD-REGION-DATA-RESIDENCY-001",
+    "title": "Cross-Region Latency & Egress",
+    "category": "CLOUD",
+    "severity": "INFO",
+    "decision": "ALLOW",
+    "reason": "Synchronous RPC calls between different geographical regions introduce 50-150ms network round-trip overhead.",
+    "recommendation": "Use asynchronous event replication or regional read-replicas for cross-region data synchronization."
+  }
+]

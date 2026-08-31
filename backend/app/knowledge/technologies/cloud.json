@@ -1,0 +1,41 @@
+[
+  {
+    "id": "aws",
+    "name": "Amazon Web Services (AWS)",
+    "category": "cloud",
+    "services": [
+      "EKS", "ECS", "Fargate", "Lambda", "ALB / API Gateway", "RDS PostgreSQL / Aurora",
+      "DynamoDB", "ElastiCache Redis", "SQS & SNS", "EventBridge", "MSK Kafka",
+      "S3", "CloudFront CDN", "Cognito", "Secrets Manager", "CloudWatch"
+    ],
+    "strengths": ["broadest_ecosystem", "enterprise_maturity", "global_infra"],
+    "complexity": 7,
+    "cost": 6
+  },
+  {
+    "id": "gcp",
+    "name": "Google Cloud Platform (GCP)",
+    "category": "cloud",
+    "services": [
+      "GKE Autopilot", "Cloud Run", "Cloud Functions", "API Gateway", "Cloud SQL / AlloyDB",
+      "Cloud Bigtable", "Firestore", "Memorystore Redis", "Cloud Pub/Sub",
+      "Cloud Storage", "Cloud CDN", "Firebase Auth / Identity Platform", "Cloud Monitoring"
+    ],
+    "strengths": ["kubernetes_native", "data_analytics", "developer_simplicity", "global_network"],
+    "complexity": 6,
+    "cost": 6
+  },
+  {
+    "id": "azure",
+    "name": "Microsoft Azure",
+    "category": "cloud",
+    "services": [
+      "AKS", "Azure Container Apps", "Azure Functions", "Azure API Management", "Azure PostgreSQL",
+      "Cosmos DB", "Azure Cache for Redis", "Azure Service Bus", "Event Hubs",
+      "Azure Blob Storage", "Azure Front Door", "Microsoft Entra ID", "Azure Monitor"
+    ],
+    "strengths": ["enterprise_ad_integration", "hybrid_cloud", "microsoft_ecosystem"],
+    "complexity": 7,
+    "cost": 6
+  }
+]

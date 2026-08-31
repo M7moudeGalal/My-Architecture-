@@ -1,0 +1,67 @@
+[
+  {
+    "id": "COMPAT_EKS_CONTAINERS",
+    "title": "EKS Requires Containerized Workloads",
+    "severity": "WARNING",
+    "category": "COMPATIBILITY",
+    "rule_type": "requirement",
+    "condition": {
+      "orchestration": ["eks", "gke", "aks"],
+      "containerization": ["none"]
+    },
+    "message": "Managed Kubernetes orchestrator (EKS/GKE/AKS) is selected without a containerization runtime strategy (Docker/Podman).",
+    "recommendations": ["Enable Docker or Podman containerization to build compliant OCI container images."]
+  },
+  {
+    "id": "COMPAT_MICROSERVICES_SHARED_DB",
+    "title": "Shared Database Anti-Pattern in Microservices",
+    "severity": "WARNING",
+    "category": "DATA",
+    "rule_type": "antipattern",
+    "condition": {
+      "architecture": ["microservices"],
+      "database_strategy": ["shared"]
+    },
+    "message": "Microservices with a single shared database creates tight schema coupling and single point of failure bottlenecks.",
+    "recommendations": ["Adopt Database-Per-Service pattern or decouple services with isolated read/write schemas."]
+  },
+  {
+    "id": "COMPAT_KAFKA_NO_STREAMING",
+    "title": "Kafka Configured Without Event Streaming Communication",
+    "severity": "INFO",
+    "category": "COMPATIBILITY",
+    "rule_type": "optimization",
+    "condition": {
+      "messaging": ["kafka"],
+      "communication": ["rest"]
+    },
+    "message": "Apache Kafka message broker is selected alongside RESTful synchronous communication.",
+    "recommendations": ["Ensure async services utilize event stream consumers and producer topic bindings."]
+  },
+  {
+    "id": "COMPAT_LOW_SCALE_EKS_COST",
+    "title": "EKS May Be Overkill For Low Scale / Simplicity Priority",
+    "severity": "WARNING",
+    "category": "COST",
+    "rule_type": "cost_optimization",
+    "condition": {
+      "scale": ["<1K", "1K-10K"],
+      "orchestration": ["eks", "aks", "gke"],
+      "priorities": ["cost", "simplicity"]
+    },
+    "message": "Managed Kubernetes clusters impose high minimum baseline costs ($75+/mo cluster fee + node pools) and operational overhead for small scale workloads.",
+    "recommendations": ["Consider ECS Fargate, Cloud Run, or App Runner for lower base operational and compute costs."]
+  },
+  {
+    "id": "COMPAT_GRPC_NO_HTTP2_GATEWAY",
+    "title": "gRPC Ingress Support Required",
+    "severity": "WARNING",
+    "category": "NETWORKING",
+    "rule_type": "protocol",
+    "condition": {
+      "communication": ["grpc"]
+    },
+    "message": "gRPC requires HTTP/2 multiplexing support at the API Gateway and Ingress layer.",
+    "recommendations": ["Configure Kong API Gateway, Envoy, or AWS ALB with HTTP/2 and gRPC protocol support enabled."]
+  }
+]

@@ -1,0 +1,72 @@
+[
+  {
+    "id": "PROTO-SQL-001",
+    "protocol": "SQL",
+    "name": "SQL Relational Protocol",
+    "valid_targets": ["postgresql", "mysql", "relational", "database", "aurora", "rds"],
+    "valid_sources": ["compute", "microservice", "backend-service", "background-worker", "serverless-function", "auth-service"],
+    "invalid_sources": ["client", "browser", "web-app", "mobile-app", "iot-device"],
+    "error_message": "SQL connections are only supported by relational databases and must originate from application compute layers.",
+    "recommendation": "Use SQL to connect compute services to relational databases."
+  },
+  {
+    "id": "PROTO-KAFKA-001",
+    "protocol": "Kafka",
+    "name": "Kafka Event Streaming Protocol",
+    "valid_targets": ["kafka", "redpanda", "messaging", "stream-processor", "flink"],
+    "valid_sources": ["compute", "microservice", "backend-service", "background-worker", "iot-device", "kafka"],
+    "invalid_targets": ["postgresql", "mysql", "redis", "mongodb", "browser", "client"],
+    "error_message": "Kafka protocol can only communicate with Kafka-compatible message brokers or stream processors.",
+    "recommendation": "Target a Kafka broker or use REST/SQL for other component types."
+  },
+  {
+    "id": "PROTO-CACHE-001",
+    "protocol": "Cache",
+    "name": "In-Memory Cache Protocol",
+    "valid_targets": ["redis", "memcached", "dragonfly", "cache"],
+    "valid_sources": ["compute", "microservice", "backend-service", "api-gateway", "background-worker"],
+    "invalid_targets": ["postgresql", "mysql", "kafka", "browser", "client"],
+    "error_message": "Cache protocol is specifically designed for in-memory cache stores (e.g. Redis, Memcached).",
+    "recommendation": "Connect cache protocols to Redis/Memcached components."
+  },
+  {
+    "id": "PROTO-STORAGE-001",
+    "protocol": "Storage",
+    "name": "Object & Blob Storage Protocol",
+    "valid_targets": ["s3", "blob-storage", "gcs", "minio", "storage"],
+    "valid_sources": ["compute", "microservice", "backend-service", "serverless-function", "background-worker", "cdn", "ai_ml"],
+    "invalid_targets": ["postgresql", "mysql", "redis", "kafka"],
+    "error_message": "Storage protocol is intended for Object and Blob storage services.",
+    "recommendation": "Use Storage protocol to interface with S3 / GCS / Azure Blob."
+  },
+  {
+    "id": "PROTO-VECTOR-001",
+    "protocol": "Vector",
+    "name": "Vector Similarity Protocol",
+    "valid_targets": ["vector-db", "pinecone", "milvus", "qdrant", "chroma"],
+    "valid_sources": ["ai_ml", "llm-service", "compute", "microservice", "backend-service"],
+    "invalid_targets": ["browser", "client", "kafka"],
+    "error_message": "Vector protocol is used for vector embedding similarity search and index lookups.",
+    "recommendation": "Connect Vector protocol between AI orchestrators and Vector databases."
+  },
+  {
+    "id": "PROTO-REST-001",
+    "protocol": "REST",
+    "name": "RESTful HTTP Protocol",
+    "valid_targets": ["api-gateway", "compute", "microservice", "backend-service", "serverless-function", "mongodb", "elasticsearch", "auth-service", "external-api"],
+    "valid_sources": ["client", "web-app", "mobile-app", "browser", "api-gateway", "compute", "microservice", "backend-service", "serverless-function", "ai_ml"],
+    "invalid_targets": ["postgresql", "mysql"],
+    "error_message": "Relational databases (PostgreSQL, MySQL) do not natively serve REST HTTP endpoints without an API layer.",
+    "recommendation": "Use an API or backend service in front of the relational database or connect with SQL."
+  },
+  {
+    "id": "PROTO-GRPC-001",
+    "protocol": "gRPC",
+    "name": "gRPC High-Performance Protocol",
+    "valid_targets": ["compute", "microservice", "backend-service", "api-gateway", "llm-service", "vector-db"],
+    "valid_sources": ["compute", "microservice", "backend-service", "api-gateway", "mobile-app"],
+    "invalid_targets": ["postgresql", "mysql", "redis"],
+    "error_message": "gRPC protocol requires a gRPC service server implementation and is not a native database protocol.",
+    "recommendation": "Use gRPC for inter-service and gateway-to-service communication."
+  }
+]

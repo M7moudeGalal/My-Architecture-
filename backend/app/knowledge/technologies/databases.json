@@ -1,0 +1,178 @@
+[
+  {
+    "id": "postgresql",
+    "name": "PostgreSQL",
+    "category": "database",
+    "type": "relational",
+    "description": "Powerful, open-source object-relational database system with high reliability and ACID compliance.",
+    "complexity": 50,
+    "scalability": 75,
+    "cost": 60,
+    "best_for": "Transactional SaaS, FinTech, E-Commerce, Multi-Tenant apps with Row-Level Security."
+  },
+  {
+    "id": "clickhouse",
+    "name": "ClickHouse OLAP",
+    "category": "database",
+    "type": "columnar",
+    "description": "Blazing-fast open-source column-oriented DBMS for real-time analytical reporting and massive telemetry aggregation.",
+    "complexity": 60,
+    "scalability": 98,
+    "cost": 65,
+    "best_for": "Real-time analytics, IoT telemetry, clickstream analysis, log analytics processing millions of rows/sec."
+  },
+  {
+    "id": "pinecone",
+    "name": "Pinecone Vector Database",
+    "category": "database",
+    "type": "vector",
+    "description": "Serverless, high-scale vector database engineered specifically for ultra-fast dense embedding search and GenAI RAG applications.",
+    "complexity": 30,
+    "scalability": 95,
+    "cost": 75,
+    "best_for": "LLM Semantic Search, RAG document retrieval, AI recommendation systems."
+  },
+  {
+    "id": "pgvector",
+    "name": "PostgreSQL + pgvector",
+    "category": "database",
+    "type": "hybrid_vector",
+    "description": "Vector similarity search extension for PostgreSQL combining relational ACID data and vector embeddings in one engine.",
+    "complexity": 40,
+    "scalability": 85,
+    "cost": 50,
+    "best_for": "AI Applications wanting zero data duplication between user records and vector embeddings."
+  },
+  {
+    "id": "milvus",
+    "name": "Milvus / Zilliz",
+    "category": "database",
+    "type": "vector",
+    "description": "Distributed cloud-native vector database built for massive enterprise billion-scale embedding indexes.",
+    "complexity": 70,
+    "scalability": 99,
+    "cost": 70,
+    "best_for": "Billion-scale AI embedding search, multimodal computer vision indexes."
+  },
+  {
+    "id": "qdrant",
+    "name": "Qdrant Vector DB",
+    "category": "database",
+    "type": "vector",
+    "description": "Rust-powered vector search engine with payload-based filtering and high-performance neural search API.",
+    "complexity": 45,
+    "scalability": 92,
+    "cost": 60,
+    "best_for": "Rust-fast vector similarity search with rich JSON payload filtering."
+  },
+  {
+    "id": "weaviate",
+    "name": "Weaviate Vector DB",
+    "category": "database",
+    "type": "vector",
+    "description": "Open-source AI-native vector database with built-in ML model inference modules and hybrid sparse/dense search.",
+    "complexity": 50,
+    "scalability": 90,
+    "cost": 65,
+    "best_for": "Hybrid search (BM25 + Dense Vectors) and automatic embedding generation."
+  },
+  {
+    "id": "cockroachdb",
+    "name": "CockroachDB",
+    "category": "database",
+    "type": "distributed_sql",
+    "description": "Distributed SQL database engineered for multi-region active-active zero-downtime survivability and ACID consistency.",
+    "complexity": 65,
+    "scalability": 96,
+    "cost": 80,
+    "best_for": "Global multi-region banking, unified ledger across multiple continents."
+  },
+  {
+    "id": "scylladb",
+    "name": "ScyllaDB",
+    "category": "database",
+    "type": "nosql",
+    "description": "C++ reimagination of Apache Cassandra delivering sub-millisecond p99 latencies and millions of operations/sec.",
+    "complexity": 60,
+    "scalability": 98,
+    "cost": 70,
+    "best_for": "Ultra-low latency IoT, real-time fraud detection, high-throughput gaming state."
+  },
+  {
+    "id": "neo4j",
+    "name": "Neo4j Graph DB",
+    "category": "database",
+    "type": "graph",
+    "description": "Native graph database designed to leverage data relationships and complex graph traversal algorithms.",
+    "complexity": 60,
+    "scalability": 85,
+    "cost": 75,
+    "best_for": "Social networks, fraud detection graphs, knowledge graphs, identity resolution."
+  },
+  {
+    "id": "turso",
+    "name": "Turso / LibSQL",
+    "category": "database",
+    "type": "edge_sql",
+    "description": "Distributed SQLite for the edge, replicating embedded SQL databases across hundreds of edge locations globally.",
+    "complexity": 30,
+    "scalability": 90,
+    "cost": 45,
+    "best_for": "Edge Jamstack apps, multi-tenant databases per user with instant sub-10ms query times."
+  },
+  {
+    "id": "supabase",
+    "name": "Supabase Postgres + Realtime",
+    "category": "database",
+    "type": "relational_realtime",
+    "description": "Managed PostgreSQL with auto-generated GraphQL/REST APIs, real-time WebSocket subscriptions, and Row Level Security.",
+    "complexity": 35,
+    "scalability": 88,
+    "cost": 50,
+    "best_for": "Modern SaaS startups, mobile apps requiring instant real-time live synchronization."
+  },
+  {
+    "id": "mongodb",
+    "name": "MongoDB Atlas",
+    "category": "database",
+    "type": "document",
+    "description": "Flexible JSON document store with horizontal sharding, dynamic schemas, and aggregation pipelines.",
+    "complexity": 45,
+    "scalability": 88,
+    "cost": 65,
+    "best_for": "Product catalogs, content management, mobile apps, flexible domain data."
+  },
+  {
+    "id": "dynamodb",
+    "name": "Amazon DynamoDB",
+    "category": "database",
+    "type": "key_value",
+    "description": "Fully managed serverless NoSQL key-value datastore delivering consistent single-digit millisecond latency at any scale.",
+    "complexity": 55,
+    "scalability": 98,
+    "cost": 70,
+    "best_for": "High-throughput serverless apps, gaming session state, flash-sale carts."
+  },
+  {
+    "id": "cassandra",
+    "name": "Apache Cassandra",
+    "category": "database",
+    "type": "wide_column",
+    "description": "Massively scalable wide-column NoSQL database with masterless architecture and zero single points of failure.",
+    "complexity": 80,
+    "scalability": 98,
+    "cost": 75,
+    "best_for": "Time-series data, media streaming logs, massive write-heavy ingestion."
+  },
+  {
+    "id": "mysql",
+    "name": "MySQL",
+    "category": "database",
+    "type": "relational",
+    "description": "Ubiquitous open-source relational database with high read performance and broad tooling ecosystem.",
+    "complexity": 45,
+    "scalability": 70,
+    "cost": 50,
+    "best_for": "Standard CMS, eCommerce, read-heavy web applications."
+  }
+]

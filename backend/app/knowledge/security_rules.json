@@ -1,0 +1,86 @@
+[
+  {
+    "id": "SEC-CLIENT-DATA-001",
+    "title": "Direct client-to-database connection",
+    "severity": "BLOCKED",
+    "decision": "BLOCK",
+    "category": "SECURITY",
+    "source_categories": ["client"],
+    "target_categories": ["database"],
+    "reason": "Client applications (web, mobile, browser) must not directly connect to databases as this exposes connection credentials, circumvents authentication/authorization, and violates zero-trust principles.",
+    "recommendation": "Insert an API Gateway and backend application service between the client and the database.",
+    "quick_fix": {
+      "action_type": "INSERT_INTERMEDIARY",
+      "label": "Insert Backend Service",
+      "description": "Places an API/Backend compute service between the client and the database.",
+      "intermediary_component": "backend-service",
+      "recommended_protocol": "HTTPS"
+    }
+  },
+  {
+    "id": "SEC-INTERNET-DB-001",
+    "title": "Direct Internet exposure of database",
+    "severity": "BLOCKED",
+    "decision": "BLOCK",
+    "category": "SECURITY",
+    "source_categories": ["external", "internet", "client"],
+    "target_categories": ["database"],
+    "reason": "Databases must reside inside isolated private networks (VPCs/subnets) and never be directly reachable from the public internet.",
+    "recommendation": "Place the database in a private subnet and route traffic strictly through application services inside the VPC.",
+    "quick_fix": {
+      "action_type": "MOVE_TO_PRIVATE_SUBNET",
+      "label": "Isolate in Private Subnet",
+      "description": "Removes public ingress and places the datastore behind private security boundaries."
+    }
+  },
+  {
+    "id": "SEC-INTERNET-BROKER-001",
+    "title": "Public Internet exposure of message broker",
+    "severity": "HIGH_RISK",
+    "decision": "ALLOW_WITH_WARNING",
+    "category": "SECURITY",
+    "source_categories": ["client", "browser", "internet"],
+    "target_categories": ["messaging"],
+    "reason": "Exposing Kafka, RabbitMQ, or message brokers directly to client apps or public networks exposes internal event schemas and introduces DoS vulnerabilities.",
+    "recommendation": "Use an Ingestion API Gateway or Webhook Proxy to validate and produce events to the broker.",
+    "quick_fix": {
+      "action_type": "INSERT_INTERMEDIARY",
+      "label": "Insert Ingestion Gateway",
+      "description": "Places an API Gateway in front of the message broker.",
+      "intermediary_component": "api-gateway",
+      "recommended_protocol": "HTTPS"
+    }
+  },
+  {
+    "id": "SEC-REVERSE-DB-CLIENT-001",
+    "title": "Reverse database-to-client initiation",
+    "severity": "BLOCKED",
+    "decision": "BLOCK",
+    "category": "DIRECTION",
+    "source_categories": ["database"],
+    "target_categories": ["client", "browser", "mobile-app"],
+    "reason": "Databases are passive stateful stores and cannot initiate outbound client-side requests.",
+    "recommendation": "Reverse connection direction or use WebSocket/SSE push from a backend service.",
+    "quick_fix": {
+      "action_type": "CHANGE_PROTOCOL",
+      "label": "Reverse Direction",
+      "description": "Reverses the request flow so client or backend initiates connection."
+    }
+  },
+  {
+    "id": "SEC-UNPROTECTED-API-001",
+    "title": "Public Ingress Gateway without WAF Shield",
+    "severity": "WARNING",
+    "decision": "ALLOW_WITH_WARNING",
+    "category": "SECURITY",
+    "source_categories": ["client", "browser", "internet"],
+    "target_categories": ["network", "api-gateway"],
+    "reason": "Public ingress gateways receiving unauthenticated internet traffic should be protected by a Web Application Firewall (WAF) or DDoS shield.",
+    "recommendation": "Add a WAF & DDoS Shield in front of the API Gateway.",
+    "quick_fix": {
+      "action_type": "ADD_WAF_SHIELD",
+      "label": "Add WAF Shield",
+      "description": "Inserts a WAF & DDoS Shield in front of the API Gateway."
+    }
+  }
+]

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "ecommerce",
+    "name": "E-Commerce Platform",
+    "domains": [
+      { "id": "catalog-svc", "name": "Catalog & Search Service", "technology": "FastAPI / Node.js", "category": "core", "responsibilities": ["Product Catalog", "Elastic/Vector Search", "Inventory Levels"] },
+      { "id": "order-svc", "name": "Order & Checkout Service", "technology": "Go / Java", "category": "core", "responsibilities": ["Order Placement", "Cart Validation", "Saga Coordinator"] },
+      { "id": "payment-svc", "name": "Payment Gateway Service", "technology": "Go / Node.js", "category": "payment", "responsibilities": ["Stripe / PayPal Integration", "PCI-DSS Tokenization", "Idempotent Webhooks"] },
+      { "id": "user-svc", "name": "User & Account Service", "technology": "FastAPI / Node.js", "category": "auth", "responsibilities": ["User Profiles", "Address Book", "JWT Token Signing"] },
+      { "id": "notification-svc", "name": "Notification Service", "technology": "Node.js / Python", "category": "supporting", "responsibilities": ["Email Receipts", "SMS Alerts", "Push Notifications"] }
+    ]
+  },
+  {
+    "id": "fintech",
+    "name": "Digital Banking & FinTech Platform",
+    "domains": [
+      { "id": "core-ledger-svc", "name": "Core Banking & Ledger Service", "technology": "Java / Spring Boot", "category": "core", "responsibilities": ["Double-Entry Bookkeeping", "Account Balances", "Transaction Commit Log"] },
+      { "id": "payment-processing-svc", "name": "Payment Processing Engine", "technology": "Go / C++", "category": "payment", "responsibilities": ["ACH / Wire / Card Rails", "Idempotency Gating", "Settlement Batches"] },
+      { "id": "fraud-detection-svc", "name": "Real-Time Fraud & AML Service", "technology": "Python / Rust", "category": "core", "responsibilities": ["ML Risk Scoring", "Velocity Checks", "Sanction List Screening"] },
+      { "id": "auth-identity-svc", "name": "Identity & KYC Verification", "technology": "Go / FastAPI", "category": "auth", "responsibilities": ["Biometric KYC", "OAuth2 / OIDC", "MFA Verification"] },
+      { "id": "audit-compliance-svc", "name": "Audit & Regulatory Reporting", "technology": "Java / Python", "category": "supporting", "responsibilities": ["Immutable Audit Trails", "Tax Summaries", "Central Bank Reporting"] }
+    ]
+  },
+  {
+    "id": "ai_agent",
+    "name": "AI Agent & RAG Knowledge Engine",
+    "domains": [
+      { "id": "llm-gateway-svc", "name": "LLM Orchestrator & Router", "technology": "FastAPI / Python", "category": "ai_model", "responsibilities": ["Prompt Assembly", "Model Routing (OpenAI/Anthropic)", "Streaming Token SSE", "Rate Limiting"] },
+      { "id": "embedding-pipeline-svc", "name": "Document Ingestion & Chunking", "technology": "Python / Celery", "category": "core", "responsibilities": ["PDF/Doc Parsing", "Recursive Chunking", "Dense Vector Embedding Generation"] },
+      { "id": "agent-tools-svc", "name": "Agent Execution & Tool Registry", "technology": "FastAPI / Python", "category": "core", "responsibilities": ["Sandboxed Code Runner", "Web Search Tools", "SQL Query Agent", "Function Calling"] },
+      { "id": "user-workspace-svc", "name": "User & Knowledge Workspace", "technology": "Node.js / FastAPI", "category": "supporting", "responsibilities": ["Tenant Workspaces", "Conversation Sessions", "Role-Based Access"] },
+      { "id": "vector-store", "name": "Vector Database (Pinecone/pgvector)", "technology": "Pinecone / Qdrant / pgvector", "category": "vector_db", "responsibilities": ["HNSW Indexing", "Cosine Similarity Search", "Metadata Payload Filtering"] }
+    ]
+  },
+  {
+    "id": "crypto_exchange",
+    "name": "High-Frequency Exchange & Order Book",
+    "domains": [
+      { "id": "matching-engine-svc", "name": "Order Matching Engine", "technology": "Rust / C++", "category": "core", "responsibilities": ["L3 In-Memory Order Book", "Sub-Millisecond Price-Time Priority Matching", "Deterministic Ring Buffer"] },
+      { "id": "order-gateway-svc", "name": "WebSocket / FIX Ingress Gateway", "technology": "Go / Rust", "category": "gateway", "responsibilities": ["Binary WebSocket Streams", "FIX Protocol Gateway", "Nano-second Timestamping"] },
+      { "id": "clearing-settlement-svc", "name": "Clearing & Settlement Ledger", "technology": "Go / Java", "category": "core", "responsibilities": ["Post-Trade Settlement", "Collateral Margin Checks", "Cold Wallet Bridge"] },
+      { "id": "market-data-svc", "name": "Market Data & Candlestick Feed", "technology": "Go / Python", "category": "supporting", "responsibilities": ["Tick Aggregation", "OHLCV Generation", "Zero-Copy Pub/Sub Broadcasts"] },
+      { "id": "risk-margin-svc", "name": "Pre-Trade Risk & Margin Engine", "technology": "Rust / Go", "category": "core", "responsibilities": ["Real-time Margin Ratio Checks", "Liquidation Trigger Engine", "Position Exposure Limits"] }
+    ]
+  },
+  {
+    "id": "collaborative_tool",
+    "name": "Real-Time Collaborative Workspace",
+    "domains": [
+      { "id": "collab-sync-svc", "name": "CRDT & State Sync Engine", "technology": "Rust / Node.js (Yjs)", "category": "core", "responsibilities": ["Conflict-Free Replicated Data Types", "Cursor Position Broadcasting", "Document Room Sharding"] },
+      { "id": "websocket-gateway", "name": "Real-Time WebSocket Gateway", "technology": "Go / NATS", "category": "gateway", "responsibilities": ["Persistent Bi-directional WebSockets", "Connection Pooling", "Presence Heartbeats"] },
+      { "id": "document-persister-svc", "name": "Snapshot & Versioning Engine", "technology": "FastAPI / Python", "category": "core", "responsibilities": ["Periodic Document Snapshots", "Undo/Redo Time Travel", "Delta Compaction"] },
+      { "id": "workspace-access-svc", "name": "Team Permissions & Auth", "technology": "Node.js / Supabase", "category": "auth", "responsibilities": ["Workspace Invites", "Granular Doc Permissions", "SSO Integration"] }
+    ]
+  },
+  {
+    "id": "analytics_pipeline",
+    "name": "Big Data & Real-Time Telemetry Pipeline",
+    "domains": [
+      { "id": "telemetry-ingress-svc", "name": "High-Throughput Ingestion Gateway", "technology": "Go / Rust", "category": "gateway", "responsibilities": ["MQTT / HTTP Ingestion", "Traffic Spike Buffering", "Schema Validation"] },
+      { "id": "stream-processor-svc", "name": "Real-Time Stream Processor", "technology": "Apache Flink / Spark Streaming", "category": "core", "responsibilities": ["Windowed Aggregations", "Anomaly Detection", "Dead-Letter Filtering"] },
+      { "id": "olap-warehouse", "name": "Columnar OLAP Datastore", "technology": "ClickHouse / Snowflake", "category": "database", "responsibilities": ["Sub-Second Aggregations", "Partitioned Column Storage", "Materialized Views"] },
+      { "id": "query-api-svc", "name": "Dashboard & Query API", "technology": "FastAPI / Node.js", "category": "supporting", "responsibilities": ["Analytical Query Execution", "Redis Hot Query Cache", "Export Dispatcher"] }
+    ]
+  },
+  {
+    "id": "healthcare",
+    "name": "HIPAA-Compliant Telehealth & EHR",
+    "domains": [
+      { "id": "ehr-svc", "name": "Electronic Health Records (EHR)", "technology": "FastAPI / PostgreSQL", "category": "core", "responsibilities": ["Encrypted Medical History", "FHIR / HL7 Interoperability", "Prescription Records"] },
+      { "id": "teleconsult-svc", "name": "Video & Teleconsultation Service", "technology": "Node.js / WebRTC", "category": "core", "responsibilities": ["P2P Video Signaling", "Live Consultation Rooms", "Doctor Availability Scheduling"] },
+      { "id": "patient-portal-svc", "name": "Patient & Appointment Portal", "technology": "FastAPI / Python", "category": "core", "responsibilities": ["Appointment Booking", "Insurance Eligibility Checks", "Patient Profile"] },
+      { "id": "audit-vault-svc", "name": "HIPAA Audit & Access Vault", "technology": "Go / AWS KMS", "category": "supporting", "responsibilities": ["Immutable Access Logs", "KMS Envelope Encryption", "Emergency Break-Glass Audit"] }
+    ]
+  },
+  {
+    "id": "saas",
+    "name": "Enterprise Multi-Tenant SaaS",
+    "domains": [
+      { "id": "workspace-svc", "name": "Multi-Tenant Workspace Service", "technology": "FastAPI / PostgreSQL RLS", "category": "core", "responsibilities": ["Tenant Provisioning", "Row-Level Security Context", "Feature Flags"] },
+      { "id": "workflow-engine-svc", "name": "Workflow Automation Engine", "technology": "Python / Temporal / Celery", "category": "core", "responsibilities": ["Async Job Execution", "Trigger/Action Rules", "Webhook Dispatcher"] },
+      { "id": "billing-subscription-svc", "name": "Subscription & Usage Billing", "technology": "Go / Node.js", "category": "supporting", "responsibilities": ["Stripe Billing", "Seat Metering", "Invoice Generation"] },
+      { "id": "auth-sso-svc", "name": "Enterprise SSO & SCIM", "technology": "FastAPI / SAML2 / OIDC", "category": "auth", "responsibilities": ["SAML 2.0 / Okta", "Directory Sync (SCIM)", "Role-Based Access Control"] }
+    ]
+  },
+  {
+    "id": "streaming",
+    "name": "Live Video Streaming & Media Hub",
+    "domains": [
+      { "id": "transcoding-pipeline-svc", "name": "Video Transcoding & HLS Worker", "technology": "C++ / FFmpeg / Rust", "category": "core", "responsibilities": ["Adaptive Bitrate Transcoding", "HLS/DASH Chunking", "Thumbnail Generation"] },
+      { "id": "stream-broadcast-svc", "name": "Live Broadcast Gateway", "technology": "Go / RTMP / WebRTC", "category": "gateway", "responsibilities": ["Ingest RTMP Streams", "Edge Relay Distribution", "Low-Latency Playback"] },
+      { "id": "media-catalog-svc", "name": "Video Catalog & Recommendations", "technology": "FastAPI / Python", "category": "core", "responsibilities": ["VOD Metadata", "Personalized Feed", "Watch History Storage"] }
+    ]
+  },
+  {
+    "id": "food_delivery",
+    "name": "On-Demand Delivery & Logistics",
+    "domains": [
+      { "id": "dispatch-matching-svc", "name": "Geospatial Dispatch Engine", "technology": "Go / Rust", "category": "core", "responsibilities": ["Real-Time Driver Tracking", "Geohash Distance Matrix", "Automated Courier Dispatching"] },
+      { "id": "courier-tracking-svc", "name": "Real-Time GPS Location Streamer", "technology": "Go / WebSockets", "category": "core", "responsibilities": ["GPS Telemetry Ingestion", "Dead-Reckoning Routing", "Real-Time ETA Calculations"] },
+      { "id": "restaurant-menu-svc", "name": "Store & Menu Management", "technology": "Node.js / MongoDB", "category": "core", "responsibilities": ["Live Menu Availability", "Store Operating Hours", "Dynamic Pricing"] },
+      { "id": "order-fulfillment-svc", "name": "Fulfillment & Tracking Service", "technology": "FastAPI / PostgreSQL", "category": "core", "responsibilities": ["Live Order Status", "Saga State Machine", "Customer-Courier Messaging"] },
+      { "id": "notification-dispatch-svc", "name": "Push & SMS Dispatch Gateway", "technology": "Node.js / Firebase", "category": "supporting", "responsibilities": ["Driver Push Notifications", "Customer SMS Updates", "Arrival Alerts"] }
+    ]
+  },
+  {
+    "id": "gaming",
+    "name": "Multiplayer Gaming & Matchmaking",
+    "domains": [
+      { "id": "matchmaking-svc", "name": "Matchmaking & Lobby Service", "technology": "Go / Agones", "category": "core", "responsibilities": ["MMR Elo Matchmaking", "Lobby Session Allocation", "Party Grouping"] },
+      { "id": "game-server-cluster", "name": "Dedicated Game Server Cluster", "technology": "C++ / Unreal Engine / Agones", "category": "core", "responsibilities": ["Authoritative 64-128Hz Physics", "UDP/WebRTC State Sync", "Anti-Cheat Verification"] },
+      { "id": "game-gateway-svc", "name": "UDP / WebSocket Game Gateway", "technology": "Go / Rust", "category": "gateway", "responsibilities": ["UDP Packet Relaying", "Client Ping Routing", "DDoS Mitigation"] },
+      { "id": "player-inventory-svc", "name": "Player Profile & Inventory Service", "technology": "FastAPI / Node.js", "category": "supporting", "responsibilities": ["Player Progression", "Cosmetics & Inventory", "Achievement Tracking"] },
+      { "id": "leaderboard-svc", "name": "Global Leaderboard & Stats Engine", "technology": "Go / Redis Sorted Sets", "category": "supporting", "responsibilities": ["Sub-Millisecond Elo Rankings", "Seasonal Leaderboards", "Match History Telemetry"] }
+    ]
+  },
+  {
+    "id": "iot",
+    "name": "IoT & Fleet Telemetry Platform",
+    "domains": [
+      { "id": "mqtt-broker-svc", "name": "MQTT & CoAP Device Gateway", "technology": "EMQX / Go", "category": "gateway", "responsibilities": ["MQTT Sensor Ingestion", "Mutual TLS Device Auth", "Keepalive Heartbeats"] },
+      { "id": "telemetry-processor-svc", "name": "Time-Series Telemetry Processor", "technology": "Apache Flink / Rust", "category": "core", "responsibilities": ["Windowed Sensor Averages", "Threshold Anomaly Alerts", "Downsampling Pipeline"] },
+      { "id": "device-fleet-svc", "name": "Device Fleet & Shadow Service", "technology": "FastAPI / PostgreSQL", "category": "core", "responsibilities": ["Device Twins / Desired State", "OTA Firmware Updates", "Provisioning Keys"] },
+      { "id": "tsdb-store", "name": "Time-Series Datastore (Timescale/Influx)", "technology": "TimescaleDB / ClickHouse", "category": "database", "responsibilities": ["High-Ingestion Chunking", "Continuous Aggregates", "Data Retention Policies"] }
+    ]
+  },
+  {
+    "id": "social",
+    "name": "Social Network & Feed Platform",
+    "domains": [
+      { "id": "feed-generation-svc", "name": "Feed Generation & Fanout Engine", "technology": "Go / Redis / Rust", "category": "core", "responsibilities": ["Fanout-on-Write / Read", "Personalized Timeline Ranking", "Story Feeds"] },
+      { "id": "graph-relations-svc", "name": "Social Graph & Friendship Service", "technology": "FastAPI / Neo4j", "category": "core", "responsibilities": ["Follower/Following Graphs", "Friend Suggestions", "Block / Privacy Lists"] },
+      { "id": "media-post-svc", "name": "Posts & Rich Media Service", "technology": "Node.js / S3", "category": "core", "responsibilities": ["Post CRUD", "Image/Video Compression", "Hashtag Indexing"] },
+      { "id": "direct-messaging-svc", "name": "Real-Time Direct Messaging", "technology": "Go / WebSockets", "category": "supporting", "responsibilities": ["P2P Chat Rooms", "Read Receipts", "Typing Indicators"] },
+      { "id": "auth-user-svc", "name": "User Profile & Identity Service", "technology": "FastAPI / PostgreSQL", "category": "auth", "responsibilities": ["User Profiles", "JWT / OAuth2", "Account Settings"] }
+    ]
+  },
+  {
+    "id": "education",
+    "name": "EdTech & Interactive Learning",
+    "domains": [
+      { "id": "course-catalog-svc", "name": "Course & Curriculum Management", "technology": "FastAPI / PostgreSQL", "category": "core", "responsibilities": ["Lesson Structure", "Rich Content Modules", "Instructor Portals"] },
+      { "id": "interactive-quiz-svc", "name": "Quiz & Assessment Engine", "technology": "Node.js / Redis", "category": "core", "responsibilities": ["Live Quizzes", "Automated Grading", "Code Evaluation Sandbox"] },
+      { "id": "student-progress-svc", "name": "Student Analytics & Progress", "technology": "FastAPI / Python", "category": "core", "responsibilities": ["Completion Tracking", "Certificate Issuance", "Learning Path Recommendations"] },
+      { "id": "auth-student-svc", "name": "Student & Institution Identity", "technology": "FastAPI / SAML2 / OAuth2", "category": "auth", "responsibilities": ["School SSO (SAML/Google)", "Role-Based Access (Student/Teacher)", "Profile Management"] }
+    ]
+  }
+]
